@@ -1,0 +1,31 @@
+/* Add a beautiful animated money background for the registration page */
+
+.money-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.money-icon {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  opacity: 0.15;
+  animation: money-float 12s linear infinite;
+}
+
+@keyframes money-float {
+  0% {
+    transform: translateY(100vh) scale(1) rotate(0deg);
+    opacity: 0.15;
+  }
+  80% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2) rotate(360deg);
+    opacity: 0.10;
+  }
+}
