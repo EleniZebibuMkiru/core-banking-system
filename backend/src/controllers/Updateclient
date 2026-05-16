@@ -1,0 +1,60 @@
+export const updateClient = async (req: Request, res: Response) => {
+    const clientId = req.params.id;
+
+    // 1. Destructure using lowercase keys (matches your React frontend)
+    const {
+        name,
+        phone,
+        email,
+        address,
+        category,
+        branch,
+        status,
+    } = req.body;
+
+    if (!clientId) {
+        return res.status(400).json({ success: false, message: 'Client ID is required.' });
+    }
+
+    try {
+        // 2. Map the variables to the SQL parameters
+        // Use ?? null to ensure the procedure gets a NULL value if a field is missing
+        const sql = `CALL sp_UpdateClient(?, ?, ?, ?, ?, ?, ?, ?)`;
+        const params = [
+            clientId,
+            name ?? null,
+            phone ?? null,
+            email ?? null,
+            address ?? null,
+            category ?? null,
+            branch ?? null,
+            status ?? null,
+        ];
+
+        // Debugging logs to help you see what is being sent to MySQL
+        console.log('Update Parameters:', params);
+
+        const [resultSets]: any = await db.query(sql, params);
+
+        // 3. Extract the message from the stored procedure result
+        let message = 'Client updated successfully';
+        if (Array.isArray(resultSets) && resultSets[0] && resultSets[0][0]) {
+            const rs = resultSets[0][0];
+            message = rs.message || rs.Message || message;
+        }
+
+        return res.json({ success: true, message });
+        
+    } catch (error: any) {
+        // Handle Duplicate Phone error (#1062) during update
+        if (error.errno === 1062) {
+            return res.status(400).json({ 
+                success: false, 
+                message: "Update failed: This phone number is already used by another client." 
+            });
+        }
+
+        console.error('Update Error:', error.message);
+        return res.status(500).json({ success: false, message: error.message });
+    }
+};

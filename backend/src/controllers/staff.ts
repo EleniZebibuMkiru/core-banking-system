@@ -1,6 +1,5 @@
 import type { Request, Response } from 'express';
-import db from '../config/db';
-
+import db from '../config/db.js';
 export const registerStaff = async (req: Request, res: Response) => {
     const { 
         firstName, lastName, username, email, 
@@ -14,7 +13,6 @@ export const registerStaff = async (req: Request, res: Response) => {
             message: "Missing required fields (Names, Password, or Admin ID)" 
         });
     }
-
     try {
         // 2. Execute Procedure
         await db.query('SET @response = 0');
@@ -64,3 +62,5 @@ export const registerStaff = async (req: Request, res: Response) => {
         });
     }
 };
+
+export default registerStaff;

@@ -1,9 +1,10 @@
 "use client";
 import React from 'react';
 import { 
-  LayoutDashboard, UserPlus, Wallet, Settings, 
-  ArrowRightLeft, ShieldCheck, Users, BarChart3, Landmark 
+  UserPlus,
+  ArrowRightLeft, ShieldCheck, Users, Landmark, BarChart3 
 } from "lucide-react";
+
 import Link from 'next/link';
 
 export default function AdminMasterDashboard() {
@@ -31,6 +32,13 @@ export default function AdminMasterDashboard() {
       color: "text-emerald-500" 
     },
     { 
+      title: "Client Management", 
+      desc: "Search client details by phone number or account number.", 
+      icon: Users, 
+      href: "/admin/client-management",
+      color: "text-cyan-500" 
+    },
+    { 
       title: "Account Opening", 
       desc: "Link clients to savings, current, or fixed products.", 
       icon: Landmark, 
@@ -44,17 +52,19 @@ export default function AdminMasterDashboard() {
       href: "/transactions",
       color: "text-purple-500" 
     },
-    { 
-      title: "System Settings", 
-      desc: "Configure interest rates, branch details, and roles.", 
-      icon: Settings, 
-      href: "/admin/settings",
-      color: "text-zinc-400" 
-    },
   ];
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white p-6 pt-24">
+      <div className="max-w-7xl mx-auto mb-6 flex justify-end">
+        <Link
+          href="/"
+          className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-900/80 px-4 py-2 text-sm font-semibold text-white transition-all hover:border-pink-600 hover:bg-pink-600"
+        >
+          Logout
+        </Link>
+      </div>
+
       {/* Header Section */}
       <div className="max-w-7xl mx-auto mb-10">
         <div className="flex items-center gap-3 mb-2">

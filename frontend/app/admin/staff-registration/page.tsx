@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { UserPlus, Trash2, ShieldCheck, Mail, Lock, User, Loader2, Landmark } from 'lucide-react';
+import { UserPlus, Trash2, ShieldCheck, Mail, Lock, Loader2 } from 'lucide-react';
 
 interface Staff {
   UserId: number;
@@ -33,13 +33,17 @@ export default function StaffManagement() {
       const res = await fetch(API_URL);
       const data = await res.json();
       setStaff(data.staff || []);
-    } catch (err) {
+    } catch {
       console.error("Failed to fetch staff list");
     }
   };
 
   useEffect(() => {
-    fetchStaff();
+    const loadStaff = async () => {
+      await fetchStaff();
+    };
+
+    void loadStaff();
   }, []);
 
   const handleRegister = async (e: React.FormEvent) => {
@@ -72,10 +76,32 @@ export default function StaffManagement() {
       } else {
         setStatus({ type: "error", msg: data.message });
       }
-    } catch (err) {
+    } catch {
       setStatus({ type: "error", msg: "Connection to backend failed." });
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleDelete = async (userId: number) => {
+    const confirmed = window.confirm("Delete this staff member?");
+    if (!confirmed) return;
+
+    try {
+      const res = await fetch(`${API_URL}/${userId}`, {
+        method: "DELETE",
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        setStatus({ type: "success", msg: "Staff member deleted successfully." });
+        fetchStaff();
+      } else {
+        setStatus({ type: "error", msg: data.message || "Failed to delete staff member." });
+      }
+    } catch {
+      setStatus({ type: "error", msg: "Connection to backend failed." });
     }
   };
 
@@ -177,7 +203,12 @@ export default function StaffManagement() {
                           </span>
                         </td>
                         <td className="p-5">
-                           <button className="text-zinc-700 hover:text-red-500 transition-colors">
+                           <button
+                             type="button"
+                             onClick={() => handleDelete(s.UserId)}
+                             className="text-zinc-700 hover:text-red-500 transition-colors"
+                             aria-label={`Delete ${s.Username}`}
+                           >
                              <Trash2 size={16} />
                            </button>
                         </td>

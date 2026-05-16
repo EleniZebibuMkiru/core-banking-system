@@ -30,6 +30,15 @@ export default function AccountantDashboard() {
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white p-6 pt-24">
+      <div className="max-w-7xl mx-auto mb-6 flex justify-end">
+        <Link
+          href="/"
+          className="inline-flex items-center rounded-xl border border-zinc-800 bg-zinc-900/80 px-4 py-2 text-sm font-semibold text-white transition-all hover:border-pink-600 hover:bg-pink-600"
+        >
+          Logout
+        </Link>
+      </div>
+
       <div className="max-w-7xl mx-auto mb-10">
         <h1 className="text-4xl font-black tracking-tight">Accountant Portal</h1>
         <p className="text-zinc-500 mt-2">Welcome, Accountant. You can register clients, open accounts, and process transactions.</p>
